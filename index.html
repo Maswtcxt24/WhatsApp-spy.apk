@@ -1,108 +1,277 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ABDULLAH SULEMAN</title>
-  <style>
-    body {
-      margin: 0;
-      padding: 0;
-      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
-      color: #fff;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      text-align: center;
-      animation: fadeIn 2s ease-in-out;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ERRORX | Cyber Security Portal</title>
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(20px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap');
 
-    h1 {
-      margin-top: 50px;
-      font-size: 2.5em;
-    }
+:root {
+  --red: #ff123b;
+  --dark: #080808;
+  --panel: #111111;
+  --text: #f5f5f5;
+}
 
-    .button {
-      font-size: 20px;
-      padding: 12px 30px;
-      background-color: #1db954;
-      color: white;
-      border: none;
-      border-radius: 12px;
-      cursor: pointer;
-      margin-top: 20px;
-      transition: background-color 0.3s ease;
-    }
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
-    .button:hover {
-      background-color: #17a44d;
-    }
+body {
+  background: var(--dark);
+  color: var(--text);
+  font-family: 'Rajdhani', sans-serif;
+  text-align: center;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
 
-    .disclaimer {
-      background-color: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      border-radius: 10px;
-      padding: 20px;
-      margin: 40px auto;
-      max-width: 700px;
-      text-align: left;
-    }
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    linear-gradient(rgba(255,18,59,.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,18,59,.035) 1px, transparent 1px);
+  background-size: 35px 35px;
+  pointer-events: none;
+  z-index: -1;
+}
 
-    .qr-container {
-      margin-top: 30px;
-    }
+header {
+  padding: 25px 15px;
+  border-bottom: 1px solid #351019;
+  background: rgba(0,0,0,.85);
+}
 
-    .footer {
-      margin-top: 50px;
-      font-size: 14px;
-      color: #ccc;
-    }
+.logo {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 32px;
+  font-weight: 900;
+  color: var(--red);
+  letter-spacing: 6px;
+  text-shadow: 0 0 15px var(--red);
+}
 
-    .contact {
-      margin-top: 10px;
-      font-size: 14px;
-      color: #aaa;
-    }
+.tagline {
+  color: #888;
+  letter-spacing: 4px;
+  font-size: 12px;
+  margin-top: 8px;
+}
 
-    img.qr {
-      width: 180px;
-      height: 180px;
-      border-radius: 10px;
-      margin-top: 15px;
-      border: 2px solid white;
-    }
-  </style>
+.container {
+  max-width: 850px;
+  padding: 25px 18px;
+  margin: auto;
+}
+
+.status {
+  display: inline-block;
+  border: 1px solid var(--red);
+  color: var(--red);
+  padding: 7px 18px;
+  border-radius: 4px;
+  font-size: 13px;
+  letter-spacing: 2px;
+  margin-top: 25px;
+  box-shadow: 0 0 12px #ff123b33;
+}
+
+h1 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(24px, 5vw, 39px);
+  margin: 30px 0 15px;
+  line-height: 1.5;
+}
+
+h1 span {
+  color: var(--red);
+  text-shadow: 0 0 15px #ff123b88;
+}
+
+.description {
+  color: #aaa;
+  font-size: 19px;
+  line-height: 1.7;
+}
+
+.panel {
+  background: linear-gradient(145deg, #151515, #090909);
+  border: 1px solid #42101c;
+  border-radius: 10px;
+  padding: 28px 20px;
+  margin: 30px auto;
+  box-shadow: 0 0 25px #ff123b12;
+}
+
+.panel h2 {
+  font-family: 'Orbitron', sans-serif;
+  color: var(--red);
+  font-size: 18px;
+  margin-bottom: 18px;
+}
+
+.button {
+  display: inline-block;
+  text-decoration: none;
+  background: var(--red);
+  color: white;
+  border: 1px solid var(--red);
+  padding: 13px 32px;
+  border-radius: 5px;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 14px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: .3s;
+  box-shadow: 0 0 15px #ff123b55;
+  margin-top: 20px;
+}
+
+.button:hover {
+  background: transparent;
+  box-shadow: 0 0 25px var(--red);
+  transform: translateY(-3px);
+}
+
+.qr {
+  width: 180px;
+  height: 180px;
+  background: white;
+  padding: 8px;
+  border-radius: 8px;
+  margin: 15px auto;
+}
+
+.disclaimer {
+  text-align: left;
+  line-height: 1.8;
+  color: #bbb;
+  font-size: 16px;
+}
+
+.disclaimer h3 {
+  color: var(--red);
+  margin-bottom: 12px;
+  font-family: 'Orbitron', sans-serif;
+}
+
+.disclaimer hr {
+  border: 0;
+  border-top: 1px solid #43101a;
+  margin: 20px 0;
+}
+
+footer {
+  border-top: 1px solid #351019;
+  margin-top: 45px;
+  padding: 25px 15px;
+  color: #777;
+  font-size: 15px;
+}
+
+footer strong {
+  color: var(--red);
+}
+
+.contact {
+  margin-top: 10px;
+  line-height: 1.9;
+}
+
+@media(max-width: 500px) {
+  .logo { font-size: 25px; }
+  .panel { padding: 22px 15px; }
+  .description { font-size: 17px; }
+}
+</style>
 </head>
+
 <body>
 
-  <h1>🔍ABDULLAH SULEMAN PRESENTS WhatsApp Spy App</h1>
-  <p>Click the button below to download the APK:</p>
-  <a href="Whatsapp-Spy.apk" download>
-    <button class="button">Download APK</button>
-  </a>
+<header>
+  <div class="logo">ERRORX</div>
+  <div class="tagline">CYBER SECURITY • TECHNOLOGY • RESEARCH</div>
+</header>
 
-  <div class="qr-container">
-    <p>Scan QR to Download APK</p>
-    <img class="qr" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=https://yourusername.github.io/WhatsApp-spy.apk/whatsapp-spy.apk" alt="QR Code">
-  </div>
+<main class="container">
 
-  <div class="disclaimer">
-    <h3>⚠️ Disclaimer (تنبیہ)</h3>
-    <p><strong>Urdu:</strong> یہ ایپ صرف تعلیمی اور تحقیقاتی مقاصد کے لیے فراہم کی گئی ہے۔ اس ایپ کو کسی بھی غیر قانونی، نقصان دہ، یا غیر اخلاقی سرگرمی کے لیے استعمال کرنا سختی سے منع ہے۔ اس APK کے استعمال سے ہونے والے کسی بھی قسم کے نقصان یا مسئلے کی مکمل ذمہ داری صارف کی ہو گی۔</p>
+  <div class="status">● SYSTEM ONLINE</div>
+
+  <h1>
+    WELCOME TO <span>ERRORX</span>
+  </h1>
+
+  <p class="description">
+    BATMAN PRESENTS<br>
+    WhatsApp Security Research
+  </p>
+
+  <section class="panel">
+    <h2>APPLICATION INFORMATION</h2>
+
+    <p class="description">
+      Explore this educational security demo.
+      Learn about digital privacy, account protection
+      and WhatsApp security awareness.
+    </p>
+
+    <a href="#" class="button">
+      EXPLORE
+    </a>
+  </section>
+
+  <section class="panel">
+    <h2>SCAN QR CODE</h2>
+
+    <p class="description">
+      Scan to visit the official ERRORX demo page.
+    </p>
+
+    <img
+      class="qr"
+      src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=https%3A%2F%2Fexample.com"
+      alt="Demo QR Code">
+  </section>
+
+  <section class="panel disclaimer">
+    <h3>⚠ DISCLAIMER | تنبیہ</h3>
+
+    <p>
+      <strong>Urdu:</strong>
+      یہ ویب پیج صرف تعلیمی، تحقیقی اور سائبر سیکیورٹی
+      آگاہی کے مقاصد کے لیے بنایا گیا ہے۔
+      کسی دوسرے شخص کے اکاؤنٹ یا نجی معلومات تک
+      اس کی اجازت کے بغیر رسائی حاصل کرنا منع ہے۔
+    </p>
+
     <hr>
-    <p><strong>English:</strong> This application is provided strictly for educational and research purposes only. Any misuse of this APK for illegal, harmful, or unethical activities is strictly prohibited. The user is solely responsible for any consequences resulting from the use of this APK.</p>
-  </div>
 
-  <div class="footer">
-    Made by <strong>Mian Abdullah Suleman</strong> 💻
-    <div class="contact">
-      📧 mianabdullahsuleman16@gmail.com<br>
-      📱 0346-3084191
-    </div>
+    <p>
+      <strong>English:</strong>
+      This website is intended for educational,
+      research and cybersecurity awareness purposes.
+      Unauthorized access to another person's account
+      or private information is not permitted.
+    </p>
+  </section>
+
+</main>
+
+<footer>
+  <p>POWERED BY <strong>ERRORX</strong></p>
+  <div class="contact">
+    Developed by <strong>BATMAN</strong>
+    <br>
+    © 2026 ERRORX. All Rights Reserved.
   </div>
+</footer>
 
 </body>
 </html>
